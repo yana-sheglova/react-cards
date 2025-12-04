@@ -1,34 +1,33 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
+import Card from './components/Card'
+import CardCompact from './components/CardCompact'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <div className='app'>
+      <Card 
+        imageSrc=',/path'
+        imageAlt='Image cap'
+        title='Card title'
+        text='Some quick example text to build on the card title...'
+      />
+
+      <CardCompact 
+        title='Compact Card'
+        text='This is a compact version'
+      />
+
+      <Card 
+        title='Custom Content Card'
+        buttonText='Submit'
+        buttonOnClick={() => console.log('Submitted')}
+      >
+        <form>
+          <input type='text' placeholder='Enter your name'/>
+          <input type='email' placeholder='Enter your email'/>
+        </form>
+      </Card>
+    </div>
   )
 }
 
